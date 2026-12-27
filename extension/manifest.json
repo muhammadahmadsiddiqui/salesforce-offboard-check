@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Offboard Check for Salesforce",
+  "short_name": "Offboard Check",
+  "version": "0.1.0",
+  "description": "See everything that breaks before you deactivate a Salesforce user: flows, approvals, integrations, jobs, code and more. Read-only.",
+  "author": "Muhammad Ahmad Siddiqui",
+  "homepage_url": "https://github.com/muhammadahmadsiddiqui/salesforce-offboard-check",
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": { "default_title": "Offboard Check: open it from a Salesforce tab" },
+  "permissions": ["cookies"],
+  "host_permissions": ["https://*.my.salesforce.com/*", "https://*.lightning.force.com/*", "https://*.my.salesforce-setup.com/*"],
+  "background": { "service_worker": "background.js", "scripts": ["background.js"], "type": "module" },
+  "content_scripts": [
+    { "matches": ["https://*.lightning.force.com/*", "https://*.my.salesforce-setup.com/*"], "js": ["content.js"], "run_at": "document_idle" }
+  ],
+  "web_accessible_resources": [
+    { "resources": ["address.js"], "matches": ["https://*.lightning.force.com/*", "https://*.my.salesforce-setup.com/*"] }
+  ],
+  "minimum_chrome_version": "121",
+  "incognito": "not_allowed",
+  "browser_specific_settings": {
+    "gecko_android": { "strict_min_version": "142.0" },
+    "gecko": {
+      "id": "offboard-check@muhammadahmadsiddiqui.github.io",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  }
+}

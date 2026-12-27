@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Offboard Check</title>
+  <link rel="icon" href="icons/48.png">
+  <link rel="stylesheet" href="page.css">
+</head>
+<body>
+  <aside>
+    <header>
+      <img src="icons/128.png" alt="" width="36" height="36">
+      <h1>Offboard Check</h1>
+    </header>
+    <p id="org"></p>
+    <form id="form">
+      <div class="pick">
+        <label for="user">Who is leaving?</label>
+        <input id="user" placeholder="Name or username" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="user-list" required>
+        <ul id="user-list" role="listbox" hidden></ul>
+      </div>
+      <div class="pick">
+        <label for="other">Who takes over? <small>optional</small></label>
+        <input id="other" placeholder="Name or username" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="other-list">
+        <ul id="other-list" role="listbox" hidden></ul>
+      </div>
+      <button type="submit">Check</button>
+    </form>
+    <progress id="progress" max="1" value="0" hidden aria-label="Checks finished"></progress>
+    <nav id="summary" aria-label="Results"></nav>
+    <p class="promise">Only reads from your org. It never deactivates anyone, and your data stays between this browser and Salesforce.</p>
+  </aside>
+  <main id="result" aria-live="polite">
+    <section class="intro">
+      <h2>Know what breaks before you click Deactivate</h2>
+      <p>Pick the person who is leaving. You get one list of everything that depends on them, what to do about each thing, and a link to the right Setup page.</p>
+    </section>
+  </main>
+  <script type="module" src="page.js"></script>
+</body>
+</html>
